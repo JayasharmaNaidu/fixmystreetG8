@@ -1,0 +1,86 @@
+digraph ripple {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=20, labelloc=t, nodesep=0.18, ranksep=1.1, pad=0.3, newrank=true,
+         label="Ripple effect of CR #43 from the SIS outward (ids match the CIS table in B3)\n "];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, width=3.4];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a4a4a", arrowsize=0.7];
+
+  subgraph cluster_sis {
+    label="Starting Impact Set (SIS)"; fontsize=14; style="rounded,filled"; fillcolor="#fff5f4"; color="#c0392b";
+    node [fillcolor="#fde2e1", color="#c0392b", penwidth=2];
+    S1 [label="S1  Cobrand/Baiki.pm\nnew munge_sendreport_params()"];
+    S2 [label="S2  templates/email/baiki/submit.txt\nrewrite in Template Toolkit"];
+    S3 [label="S3  templates/email/baiki/submit.html\nnew file"];
+  }
+
+  subgraph cluster_l1 {
+    label="Ripple level 1"; fontsize=14; style="rounded,filled"; fillcolor="#fff8ec"; color="#d68910";
+    node [fillcolor="#fdebd0", color="#b9770e"];
+    C1 [label="C1  SendReport/Email.pm\nsend(), get_template()"];
+    C2 [label="C2  Cobrand/Base.pm\ncall_hook()"];
+    C3 [label="C3  Cobrand/Default.pm\nparent class, path_to_email_templates()"];
+    C4 [label="C4  Email.pm\nsend_cron(), get_html_template(),\nconstruct_email()"];
+    C5 [label="C5  Script/Reports.pm\nsend() builds %h"];
+    C6 [label="C6  DB/Result/Problem.pm\nstatic_map()"];
+    C7 [label="C7  Roles/PhotoSet.pm, App/Model/PhotoSet.pm\nget_photoset(), get_raw_image()"];
+    C8 [label="C8  templates/email/default/\n_email_settings, _top, _sidebar, _bottom.html"];
+    C9 [label="C9  templates/email/baiki/\nsite-name.txt, signature.txt"];
+    F1 [label="F1  baiki/submit-brent.txt, submit-example.txt,\nconfirm_report_sent.txt  (false positive)", fillcolor="#f2f2f2", color="#9e9e9e", style="rounded,filled,dashed", fontcolor="#555555"];
+  }
+
+  subgraph cluster_l2 {
+    label="Ripple level 2"; fontsize=14; style="rounded,filled"; fillcolor="#f2f8fd"; color="#2e86c1";
+    node [fillcolor="#d6eaf8", color="#2471a3"];
+    C10 [label="C10  bin/send-reports"];
+    C11 [label="C11  SendReport.pm\nModule::Pluggable sender loading"];
+    C12 [label="C12  Cobrand/Default.pm find_closest()\nclosest_address value"];
+    C13 [label="C13  Map.pm, Map/OSM.pm\nset_map_class(), map_tiles()"];
+    C14 [label="C14  OSM tile server (LWP)\nand Image::Magick"];
+    C15 [label="C15  PhotoStorage/FileSystem.pm,\nupload/ folder, problem.photo column"];
+    C16 [label="C16  conf/general.yml-docker\nsend_reports, LANGUAGES,\nPHOTO_STORAGE_BACKEND, MAP_TYPE"];
+    C17 [label="C17  t/app/sendreport/email.t"];
+    C18 [label="C18  Email/Sender.pm\nSMTP_SMARTHOST"];
+    F2 [label="F2  Cobrand/Zurich.pm\nmunge_sendreport_params()  (false positive)", fillcolor="#f2f2f2", color="#9e9e9e", style="rounded,filled,dashed", fontcolor="#555555"];
+    F3 [label="F3  8 other default HTML emails\nusing _email_sidebar.html  (false positive)", fillcolor="#f2f2f2", color="#9e9e9e", style="rounded,filled,dashed", fontcolor="#555555"];
+    F4 [label="F4  Controller/Report.pm map image,\nApp.pm and send-rdi-emails _attachments_\n(false positive)", fillcolor="#f2f2f2", color="#9e9e9e", style="rounded,filled,dashed", fontcolor="#555555"];
+  }
+
+  subgraph cluster_l3 {
+    label="Ripple level 3"; fontsize=14; style="rounded,filled"; fillcolor="#f3fbf4"; color="#239b56";
+    node [fillcolor="#d5f5e3", color="#1e8449"];
+    C19 [label="C19  Council mail server\nmessage size limit (Sinar issue #11)"];
+  }
+
+  S1 -> C1 [label="call"];
+  S1 -> C2 [label="call"];
+  S1 -> C3 [label="inheritance"];
+  S1 -> C4 [label="data: _attachments_"];
+  S1 -> C5 [label="data: %h"];
+  S1 -> C6 [label="call"];
+  S1 -> C7 [label="call"];
+  S2 -> C1 [label="call: 'submit.txt'"];
+  S2 -> C3 [label="data: template path"];
+  S2 -> C4 [label="call: render"];
+  S2 -> C5 [label="data: %h"];
+  S2 -> C9 [label="data"];
+  S2 -> F1 [label="co-change", style=dashed, color="#9e9e9e"];
+  S3 -> C4 [label="call: get_html_template"];
+  S3 -> C6 [label="call: report.static_map"];
+  S3 -> C8 [label="call: INCLUDE"];
+
+  C5 -> C10 [label="call"];
+  C1 -> C11 [label="call: plugin"];
+  C5 -> C12 [label="data"];
+  C6 -> C13 [label="call"];
+  C6 -> C14 [label="call"];
+  C7 -> C15 [label="data"];
+  C1 -> C16 [label="configuration"];
+  C3 -> C16 [label="configuration"];
+  C1 -> C17 [label="co-change"];
+  C4 -> C18 [label="call"];
+  C1 -> F2 [label="call (same hook name)", style=dashed, color="#9e9e9e"];
+  C8 -> F3 [label="call", style=dashed, color="#9e9e9e"];
+  C6 -> F4 [label="call", style=dashed, color="#9e9e9e"];
+  C4 -> F4 [label="data", style=dashed, color="#9e9e9e"];
+
+  C18 -> C19 [label="configuration"];
+}

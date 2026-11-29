@@ -1,0 +1,83 @@
+digraph callgraph {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=20, labelloc=t, nodesep=0.35, ranksep=0.5, pad=0.3,
+         label="Call graph of the council report email path (CR: Sinar issue #43)\n "];
+  node  [shape=box, style="rounded,filled", fillcolor="#f4f6f8", color="#5b6770", fontname="DejaVu Sans", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#222222", arrowsize=0.7];
+
+  bin        [label="bin/send-reports"];
+  reports    [label="Script::Reports::send\nReports.pm"];
+  plug       [label="SendReport::senders\nModule::Pluggable, SendReport.pm"];
+  bodysender [label="Cobrand::Default::get_body_sender"];
+  closest    [label="Cobrand::Default::find_closest"];
+  mapset     [label="Map::set_map_class\nMap.pm"];
+  sre        [label="SendReport::Email::send\nSendReport/Email.pm"];
+  tmplname   [label="SendReport::Email::get_template\nreturns 'submit.txt'"];
+  hook       [label="Cobrand::Base::call_hook\nBase.pm"];
+  baiki      [label="Cobrand::Baiki::munge_sendreport_params\nBaiki.pm  (NEW, SIS)", fillcolor="#fde2e1", color="#c0392b", penwidth=2];
+  cron       [label="Email::send_cron\nEmail.pm"];
+  paths      [label="Cobrand::Default::path_to_email_templates"];
+  gethtml    [label="Email::get_html_template"];
+  finddir    [label="Email::find_template_dir"];
+  render     [label="Email::_render_template"];
+  construct  [label="Email::construct_email"];
+  mime       [label="Email::_mime_create"];
+  smtp       [label="Email::Sender->try_to_send\n(Email::Sender::Simple, SMTP_SMARTHOST)", fillcolor="#e9e9e9"];
+  txt        [label="templates/email/baiki/submit.txt\n(SIS)", shape=note, fillcolor="#fde2e1", color="#c0392b", penwidth=2];
+  html       [label="templates/email/baiki/submit.html\n(NEW, SIS)", shape=note, fillcolor="#fde2e1", color="#c0392b", penwidth=2];
+  sig        [label="baiki/site-name.txt\nbaiki/signature.txt", shape=note];
+  partials   [label="default/_email_settings.html, _email_top.html,\n_email_sidebar.html, _email_bottom.html", shape=note];
+  inline     [label="Email::add_inline_image\n(closure 'inline_image')"];
+  staticmap  [label="Problem::static_map\nDB/Result/Problem.pm"];
+  osm        [label="Map::OSM::generate_map_data\nmap_tiles"];
+  lwp        [label="LWP::Simple::get\ntile.openstreetmap.org", fillcolor="#e9e9e9"];
+  im         [label="Image::Magick", fillcolor="#e9e9e9"];
+  photoset   [label="Roles::PhotoSet::get_photoset"];
+  raw        [label="App::Model::PhotoSet::get_raw_image"];
+  storage    [label="PhotoStorage::FileSystem\nupload/ folder", fillcolor="#e9e9e9"];
+
+  bin -> reports        [style=dashed, color="#1f5fa8", label="28"];
+  reports -> mapset     [label="65"];
+  reports -> plug       [style=dashed, color="#1f5fa8", label="40"];
+  reports -> bodysender [style=dashed, color="#1f5fa8", label="142"];
+  reports -> closest    [style=dashed, color="#1f5fa8", label="103"];
+  reports -> sre        [style=dashed, color="#1f5fa8", label="228  $sender->send"];
+  plug -> sre           [style=dashed, color="#1f5fa8", label="loaded at run time"];
+  sre -> tmplname       [style=dashed, color="#1f5fa8", label="102"];
+  sre -> hook           [style=dashed, color="#1f5fa8", label="81"];
+  hook -> baiki         [style=dashed, color="#c0392b", penwidth=1.6, label="77  ->$method"];
+  sre -> cron           [label="101"];
+  cron -> paths         [style=dashed, color="#1f5fa8", label="166"];
+  cron -> gethtml       [label="167"];
+  gethtml -> finddir    [label="140, 141"];
+  cron -> render        [label="173-181"];
+  cron -> construct     [style=dashed, color="#1f5fa8", label="185 (inside block)"];
+  cron -> smtp          [style=dashed, color="#1f5fa8", label="191"];
+  construct -> mime     [label="309-361"];
+  tmplname -> txt       [style=dotted, color="#2e7d32", penwidth=1.4, label="'submit.txt'"];
+  render -> txt         [style=dotted, color="#2e7d32", penwidth=1.4, label="175"];
+  render -> html        [style=dotted, color="#2e7d32", penwidth=1.4, label="181"];
+  render -> sig         [style=dotted, color="#2e7d32", penwidth=1.4, label="173, 174"];
+  html -> partials      [style=dotted, color="#2e7d32", penwidth=1.4, label="PROCESS / INCLUDE / WRAPPER"];
+  partials -> inline    [style=dotted, color="#2e7d32", penwidth=1.4, label="inline_image()"];
+  partials -> staticmap [style=dotted, color="#2e7d32", penwidth=1.4, label="report.static_map"];
+  baiki -> staticmap    [style=dashed, color="#c0392b", penwidth=1.6, label="planned"];
+  baiki -> photoset     [style=dashed, color="#c0392b", penwidth=1.6, label="planned"];
+  baiki -> construct    [style=dotted, color="#c0392b", penwidth=1.6, label="$params->{_attachments_}\nread at 329, 347, 360"];
+  photoset -> raw       [style=dashed, color="#1f5fa8"];
+  raw -> storage        [style=dashed, color="#1f5fa8", label="178"];
+  staticmap -> mapset   [label="1029, 1072, 1095"];
+  staticmap -> osm      [style=dashed, color="#1f5fa8", label="1032"];
+  staticmap -> lwp      [label="1057"];
+  staticmap -> im       [style=dashed, color="#1f5fa8", label="1060-1092"];
+
+  legend [shape=plaintext, style="", fillcolor=none, label=<
+    <TABLE BORDER="1" COLOR="#9aa5ad" CELLBORDER="0" CELLSPACING="2" CELLPADDING="3">
+      <TR><TD COLSPAN="2"><B>Legend</B></TD></TR>
+      <TR><TD><FONT COLOR="#222222">━━━━</FONT></TD><TD ALIGN="LEFT">call reported by B::Xref (number = line in the caller)</TD></TR>
+      <TR><TD><FONT COLOR="#1f5fa8">╍╍╍╍</FONT></TD><TD ALIGN="LEFT">method or dynamic call that B::Xref cannot see (found with git grep / reading)</TD></TR>
+      <TR><TD><FONT COLOR="#2e7d32">┈┈┈┈</FONT></TD><TD ALIGN="LEFT">template include, or data passed to a template</TD></TR>
+      <TR><TD><FONT COLOR="#c0392b">╍╍╍╍</FONT></TD><TD ALIGN="LEFT">new code planned for the CR; red boxes = SIS</TD></TR>
+      <TR><TD BGCOLOR="#e9e9e9"> </TD><TD ALIGN="LEFT">external library, service or folder</TD></TR>
+    </TABLE>>];
+  { rank=same; legend; bin; }
+}
