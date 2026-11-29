@@ -1,0 +1,52 @@
+Date: Sun, 29 Nov 2026 14:23:23 +0800
+Message-ID: <fms-1795933403-daa39458c4@127.0.0.1.xip.io>
+Reply-To: "Ali Reporter" <reporter@example.org>
+To: "Kuala Lumpur City Hall" <reporter@example.org>
+From: "Ali Reporter" <fms-report-2-780936b2@127.0.0.1.xip.io>
+Subject: AduanKu: <?=$values['title']?>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear <?=3D$values['bodies_name']?>,
+
+<?=3D$values['missing']?><?=3D$values['multiple']?>A user of AduanKu has su=
+bmitted the following report of a local problem that they believe might req=
+uire your attention.
+
+<?=3D$values['fuzzy']?>, or to provide an update on the problem, please vis=
+it the following link:
+
+    <?=3D$values['url']?>
+
+<?=3D$values['has_photo']?>----------
+
+Tracking Id: <?=3D$values['id']?>
+
+Name: <?=3D$values['name']?>
+
+Email: <?=3D$values['email']?>
+
+<?=3D$values['phone_line']?><?=3D$values['category_line']?>Subject: <?=3D$v=
+alues['title']?>
+
+Details: <?=3D$values['detail']?>
+
+<?=3D$values['easting_northing']?>Latitude: <?=3D$values['latitude']?>
+
+Longitude: <?=3D$values['longitude']?>
+
+Download the image here http://aduanku.my/photo/<?=3D$values['id']?>.full.j=
+peg
+
+<?=3D$values['closest_address']?>----------
+
+Replies to this email will go to the user who submitted the problem.
+
+<?=3D$values['signature']?>
+
+This message was sent via AduanKu, a project of TI Malaysia and Sinar Proje=
+ct. If there is a more appropriate email address for messages about <?=3D$v=
+alues['category_footer']?>, please let us know by visiting <http://aduanku.=
+my/contact>. This will help improve the service for local people. We also w=
+elcome any other feedback you may have.=
