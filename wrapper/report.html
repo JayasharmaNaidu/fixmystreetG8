@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report | AduanKu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='5' y='5' width='24' height='24' rx='3' transform='rotate(45 17 17)' fill='%23ffc20e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/aduanku.css">
+</head>
+<body>
+<div id="top"></div>
+
+<div class="wrap" id="page">
+  <p class="crumbs"><a href="around.html" id="crumb" data-t="report.nearby">Reports nearby</a> / <span id="crumb-id"></span></p>
+  <div id="flash"></div>
+  <div class="rep-head">
+    <div>
+      <div class="meta" id="head-meta"><span class="sk" style="width:180px;height:24px"></span></div>
+      <h1 id="title"><span class="sk" style="display:block;width:min(520px,80vw);height:40px"></span></h1>
+      <p class="muted" id="byline">&nbsp;</p>
+    </div>
+    <div class="ticket"><small data-t="report.ref">Report reference</small><b id="ref">&nbsp;</b></div>
+  </div>
+
+  <div class="rep-grid">
+    <main>
+      <div class="gallery" id="gallery"><div class="sk"></div></div>
+      <div class="track" id="track"></div>
+      <div class="desc" id="desc"></div>
+      <div class="facts" id="facts"></div>
+
+      <div class="section-head" style="margin-bottom:22px"><h2 style="font-size:24px" data-t="report.updates">Updates</h2><span class="muted small" id="up-count"></span></div>
+      <div class="updates" id="updates"></div>
+
+      <form class="panel" id="up-form" style="margin-top:8px" novalidate>
+        <h3 style="margin-bottom:12px" data-t="report.add">Add an update</h3>
+        <div id="up-msg"></div>
+        <div class="field"><label class="lbl sr" for="up-text" data-t="report.update">Your update</label><textarea class="textarea" id="up-text" style="min-height:90px" placeholder="Has anything changed? Is it fixed?" data-t-placeholder="report.updateph"></textarea><div class="field-err" id="err-update"></div></div>
+        <div class="photos" id="up-photos" style="margin-bottom:12px"></div>
+        <label class="check"><input type="checkbox" id="up-fixed"><span data-t="report.fixed">This problem has been fixed</span></label>
+        <div id="up-who"></div>
+        <div class="actions" style="margin-top:12px"><span></span><button class="btn btn-navy" id="up-send" type="submit"><span data-t="report.post">Post update</span></button></div>
+      </form>
+    </main>
+
+    <aside>
+      <div class="card side-card">
+        <div class="minimap" id="minimap"></div>
+        <div class="in"><p style="font:700 15px/1.3 var(--head);color:var(--navy-ink)" id="addr">&nbsp;</p><p class="small muted" id="addr2"></p></div>
+      </div>
+      <form class="card alert-box" id="follow-form" style="margin-bottom:18px" novalidate>
+        <h3 data-t="report.follow">Follow this report</h3>
+        <p data-t="report.followd">Get an email when the council or anyone else adds an update.</p>
+        <div id="follow-msg"></div>
+        <div class="field" id="follow-email-row" style="margin-bottom:10px"><label class="lbl sr" for="follow-email" data-t="report.email">Your email</label><input class="input" id="follow-email" type="email" autocomplete="email" placeholder="Your email" data-t-placeholder="report.email"></div>
+        <button class="btn btn-sign btn-block" id="follow" type="submit"><span data-t="report.followbtn">Get email updates</span></button>
+        <p style="margin:14px 0 0;display:flex;justify-content:space-between;font-size:14px"><a href="#" id="share" data-t="report.share">Share</a><a href="#" id="abuse" style="color:var(--muted)" data-t="report.abuse">Report abuse</a></p>
+      </form>
+      <div class="card near" style="padding:14px 10px 8px">
+        <h3 style="padding:4px 10px 6px" data-t="report.near">Other problems nearby</h3>
+        <div id="near"><div class="loading" data-t="common.loading">Loading...</div></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="foot"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/report.js"></script>
+</body>
+</html>

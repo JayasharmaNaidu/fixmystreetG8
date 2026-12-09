@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your email | AduanKu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='5' y='5' width='24' height='24' rx='3' transform='rotate(45 17 17)' fill='%23ffc20e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/aduanku.css">
+</head>
+<body>
+<div id="top"></div>
+
+<div class="wrap finish">
+  <div class="big-ic" id="ic"></div>
+  <h1 data-t="sent.title">Nearly done. Check your email.</h1>
+  <p id="line" data-t="sent.line">We sent you a link. Click it to confirm your report and we will pass it to the council.</p>
+  <p class="small" data-t="sent.spam">No email after a few minutes? Check your spam folder.</p>
+  <div class="actions"><a class="btn btn-line" href="around.html" data-t="sent.map">Back to the map</a><a class="btn btn-sign" href="index.html" data-t="sent.home">Home</a></div>
+</div>
+
+<div id="foot"></div>
+
+<script src="js/strings.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script>
+{
+  renderTop('');
+  renderFoot();
+  translatePage();
+  document.getElementById('ic').innerHTML = IC.check;
+  let email = '';
+  try { email = sessionStorage.getItem('aduanku-sent') || ''; } catch (e) {}
+  if (email) document.getElementById('line').textContent = t('sent.linea', 'We sent a link to') + ' ' + email + '. ' + t('sent.lineb', 'Click it to confirm your report and we will pass it to the council.');
+}
+</script>
+</body>
+</html>

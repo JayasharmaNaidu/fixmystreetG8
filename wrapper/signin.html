@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | AduanKu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='5' y='5' width='24' height='24' rx='3' transform='rotate(45 17 17)' fill='%23ffc20e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/aduanku.css">
+</head>
+<body>
+<div id="top"></div>
+
+<form class="card auth" id="form" novalidate>
+  <h1 data-t="signin.title">Sign in</h1>
+  <p class="muted" data-t="signin.sub">Sign in to follow your reports and post updates without confirming by email each time.</p>
+  <div id="msg"></div>
+  <div class="field"><label class="lbl" for="email" data-t="new.email">Email</label><input class="input" id="email" type="email" autocomplete="email" required><div class="field-err" id="err-email"></div></div>
+  <div class="field"><label class="lbl" for="password" data-t="signin.password">Password</label><input class="input" id="password" type="password" autocomplete="current-password" required><div class="field-err" id="err-password"></div></div>
+  <button class="btn btn-navy btn-block" id="go" type="submit"><span data-t="nav.signin">Sign in</span></button>
+  <p class="small muted" style="margin-top:18px"><span data-t="signin.nopw">No password yet?</span> <a id="by-email" href="#" data-t="signin.byemail">Get a sign-in link by email</a></p>
+</form>
+
+<div id="foot"></div>
+
+<script src="js/strings.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/signin.js"></script>
+</body>
+</html>

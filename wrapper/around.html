@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports near you | AduanKu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='5' y='5' width='24' height='24' rx='3' transform='rotate(45 17 17)' fill='%23ffc20e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/aduanku.css">
+</head>
+<body>
+<div id="top"></div>
+
+<main class="around">
+  <aside class="side">
+    <div class="side-head">
+      <div class="where">
+        <div><p class="small muted" data-t="around.near">Showing reports near</p><h2 id="place">this area</h2></div>
+        <a class="btn btn-line btn-sm" href="index.html" data-t="around.change">Change</a>
+      </div>
+      <a class="btn btn-sign btn-block" href="new.html" id="cta" style="margin-bottom:16px"><span data-t="around.cta">Report a new problem here</span></a>
+      <div class="chips" id="chips" role="group" aria-label="Status"></div>
+      <div class="row2" style="margin-top:12px">
+        <select class="select" id="cat" aria-label="Category"><option value="" data-t="around.allcats">All categories</option></select>
+        <select class="select" id="sort" aria-label="Sort">
+          <option value="new" data-t="around.newest">Newest first</option>
+          <option value="old" data-t="around.oldest">Oldest first</option>
+        </select>
+      </div>
+    </div>
+    <div class="side-list" id="list" aria-live="polite"><p class="loading" data-t="around.loading">Loading reports...</p></div>
+    <div class="side-foot"><span id="count"></span><a href="#" id="alert-link" data-t="around.alert">Email me new reports here</a></div>
+    <form class="side-foot" id="alert-form" hidden style="flex-direction:column;gap:10px">
+      <label class="lbl" for="alert-email" style="margin:0" data-t="around.alertlbl">Get an email when someone reports a problem near here</label>
+      <div class="search"><div class="box"><input class="input" id="alert-email" type="email" required placeholder="Your email" data-t-placeholder="around.email" style="padding-left:14px;height:46px;font-size:16px"></div><button class="btn btn-navy" type="submit" style="height:46px" data-t="around.sub">Subscribe</button></div>
+      <div id="alert-msg"></div>
+    </form>
+  </aside>
+  <div class="map" id="map">
+    <div class="map-cta"><span data-t="around.tap">Tap the map to pin a new problem</span></div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/around.js"></script>
+</body>
+</html>
