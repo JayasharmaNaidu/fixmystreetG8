@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AduanKu: report a problem on your street</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='5' y='5' width='24' height='24' rx='3' transform='rotate(45 17 17)' fill='%23ffc20e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/aduanku.css">
+</head>
+<body>
+<div id="top"></div>
+
+<section class="hero">
+  <div class="map" id="map"></div>
+  <div class="hero-card card">
+    <h1 data-t="home.title">Report a problem on your street</h1>
+    <p class="lead" data-t="home.lead">Potholes, broken street lights, uncollected rubbish, blocked drains. AduanKu sends your report to the right council and shows everyone what happens next.</p>
+    <form class="search" id="search">
+      <div class="box"><span id="sicon"></span><input class="input" id="q" autocomplete="off" placeholder="Street or area, e.g. Jalan Ampang" data-t-placeholder="home.placeholder" aria-label="Street or area"></div>
+      <button class="btn btn-navy" type="submit" data-t="home.find">Find</button>
+    </form>
+    <div id="results"></div>
+    <a class="locate" href="#" id="locate"><span id="licon"></span><span data-t="home.locate">Use my current location</span></a>
+    <div class="quick"><span data-t="home.popular">Popular:</span>
+      <button type="button" class="chip" data-lat="3.1579" data-lon="101.7116">Kuala Lumpur</button>
+      <button type="button" class="chip" data-lat="3.1073" data-lon="101.6067">Petaling Jaya</button>
+      <button type="button" class="chip" data-lat="3.0733" data-lon="101.5185">Shah Alam</button>
+    </div>
+  </div>
+  <div class="map-legend"><span><i style="background:#d7263d"></i><span data-t="status.open">Open</span></span><span><i style="background:#e88a00"></i><span data-t="status.progress">In progress</span></span><span><i style="background:#1e9e57"></i><span data-t="status.fixed">Fixed</span></span></div>
+</section>
+
+<section class="stats"><div class="wrap">
+  <div class="stat"><b id="s-week">&nbsp;</b><span data-t="home.s1">reports in the past week</span></div>
+  <div class="stat"><b id="s-fixed">&nbsp;</b><span data-t="home.s2">fixed in the past month</span></div>
+  <div class="stat"><b id="s-year">&nbsp;</b><span data-t="home.s3">reports in the past year</span></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 data-t="home.how">How AduanKu works</h2><p class="muted" data-t="home.how2">No account needed. It takes about two minutes.</p></div>
+  <div class="steps4">
+    <div class="step"><div class="sign-num">1</div><h3 data-t="home.st1">Find the place</h3><p data-t="home.st1d">Type a street name or area, or let your phone find where you are.</p></div>
+    <div class="step"><div class="sign-num">2</div><h3 data-t="home.st2">Pin it on the map</h3><p data-t="home.st2d">Tap the exact spot so the council crew can find it.</p></div>
+    <div class="step"><div class="sign-num">3</div><h3 data-t="home.st3">Describe it</h3><p data-t="home.st3d">Pick a category, write what is wrong and add up to three photos.</p></div>
+    <div class="step"><div class="sign-num">4</div><h3 data-t="home.st4">We send it on</h3><p data-t="home.st4d">The council gets your report by email, and you get updates as it moves.</p></div>
+  </div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap">
+  <div class="section-head"><h2 data-t="home.recent">Recently reported</h2><a class="btn btn-line btn-sm" href="around.html" data-t="home.all">See all reports</a></div>
+  <div class="recent" id="recent"><div class="rcard card sk" style="height:240px"></div><div class="rcard card sk" style="height:240px"></div><div class="rcard card sk" style="height:240px"></div><div class="rcard card sk" style="height:240px"></div></div>
+</div></section>
+
+<div id="foot"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a problem | AduanKu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='5' y='5' width='24' height='24' rx='3' transform='rotate(45 17 17)' fill='%23ffc20e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/aduanku.css">
+</head>
+<body>
+<div id="top"></div>
+
+<div class="subhead"><div class="wrap">
+  <h1 style="font-size:32px" data-t="new.title">Report a problem</h1>
+  <div class="stepper">
+    <div class="s done"><span class="n" id="d1"></span><span class="lbltxt" data-t="new.step1">Pin the place</span></div><span class="bar"></span>
+    <div class="s now"><span class="n">2</span><span class="lbltxt" data-t="new.step2">Describe it</span></div><span class="bar"></span>
+    <div class="s" id="step3"><span class="n">3</span><span class="lbltxt" data-t="new.step3">Confirm by email</span></div><span class="bar"></span>
+    <div class="s"><span class="n">4</span><span class="lbltxt" data-t="new.step4">Sent to council</span></div>
+  </div>
+</div></div>
+
+<div class="wrap form-grid">
+  <form id="form" novalidate>
+    <div id="form-msg"></div>
+    <section class="fsec panel">
+      <h3 data-t="new.what">What is the problem?</h3>
+      <p class="muted" data-t="new.whatd">Choose the closest match. The council uses this to send the right team.</p>
+      <div class="cats" id="cats" role="radiogroup" aria-label="Category"><div class="cat sk" style="height:86px"></div><div class="cat sk" style="height:86px"></div><div class="cat sk" style="height:86px"></div><div class="cat sk" style="height:86px"></div></div>
+      <div class="field-err" id="err-category" style="margin:-14px 0 18px"></div>
+      <div class="field"><label class="lbl" for="title" data-t="new.short">Short title</label><input class="input" id="title" maxlength="120" placeholder="e.g. Large pothole near the bus stop" data-t-placeholder="new.shortph"><div class="field-err" id="err-title"></div></div>
+      <div class="field" style="margin:0"><label class="lbl" for="detail" data-t="new.wrong">What is wrong?</label><textarea class="textarea" id="detail" placeholder="Describe the problem" data-t-placeholder="new.wrongph"></textarea><div class="field-err" id="err-detail"></div><p class="hint" data-t="new.hint">Say how big it is, how long it has been there and whether it is dangerous.</p></div>
+    </section>
+
+    <section class="fsec panel">
+      <h3 data-t="new.photos">Photos</h3>
+      <p class="muted" data-t="new.photosd">Up to three. A clear photo helps the council fix it faster.</p>
+      <div class="photos" id="photos"></div>
+      <div class="field-err" id="err-photo"></div>
+    </section>
+
+    <section class="fsec panel" id="who"></section>
+
+    <div class="actions"><a class="btn btn-line" id="back" href="around.html" data-t="new.back">Back to map</a><button class="btn btn-sign" id="send" type="submit"><span data-t="new.send">Send report</span></button></div>
+  </form>
+
+  <aside class="sticky">
+    <div class="card" style="overflow:hidden">
+      <div class="minimap" id="minimap"></div>
+      <div style="padding:16px 20px 4px"><p style="font:700 15px/1.3 var(--head);color:var(--navy-ink)" id="addr">&nbsp;</p><p class="small muted" data-t="new.drag">Drag the pin if it is not in the right spot.</p></div>
+      <div class="goes">
+        <p class="small muted" data-t="new.goes">This report goes to</p>
+        <div class="who" id="bodies"><div class="crest">&nbsp;</div><div class="sk" style="height:20px;flex:1"></div></div>
+      </div>
+      <div class="note"><span id="n1"></span><span data-t="new.public">Your report and photos will be public so others can follow it. Your email and phone number stay private.</span></div>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/new.js"></script>
+</body>
+</html>
