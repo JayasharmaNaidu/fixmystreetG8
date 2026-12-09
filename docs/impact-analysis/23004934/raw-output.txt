@@ -1,0 +1,267 @@
+﻿RAW OUTPUT for B1/B2 (branch: assignment_shahiraziz)
+
+=== 1. Contact.pm send_email and redirect code ===
+}
+
+=head2 send_email
+
+Sends the email
+
+=cut
+
+sub send_email : Private {
+    my ( $self, $c ) = @_;
+
+    my $recipient      = $c->cobrand->contact_email;
+    my $recipient_name = $c->cobrand->contact_name();
+
+    if (my $localpart = $c->get_param('recipient')) {
+        $recipient = join('@', $localpart, FixMyStreet->config('EMAIL_DOMAIN'));
+    }
+
+    $c->stash->{host} = $c->req->header('HOST');
+    $c->stash->{ip}   = $c->req->address;
+    $c->stash->{ip} .=
+      $c->req->header('X-Forwarded-For')
+      ? ' ( forwarded from ' . $c->req->header('X-Forwarded-For') . ' )'
+      : '';
+
+    my $from = [ $c->stash->{em}, $c->stash->{form_name} ];
+    my $params = {
+        to => [ [ $recipient, _($recipient_name) ] ],
+        user_agent => $c->req->user_agent,
+    };
+    if (FixMyStreet::Email::test_dmarc($c->stash->{em})) {
+        $params->{'Reply-To'} = [ $from ];
+        $params->{from} = [ $recipient, $c->stash->{form_name} ];
+    } else {
+        $params->{from} = $from;
+    }
+
+    $c->stash->{success} = $c->send_email('contact.txt', $params);
+
+    return 1;
+}
+
+=head2 redirect_on_success
+
+Redirect to a custom URL if one was provided
+
+=cut
+
+sub redirect_on_success : Private {
+    my ( $self, $c ) = @_;
+
+    if (my $success_url = $c->get_param('success_url')) {
+        $c->res->redirect($success_url);
+        $c->detach;
+    }
+
+    return 1;
+}
+
+=head1 AUTHOR
+
+Struan Donald
+
+=== 2. Baiki contact.txt ===
+Subject: AduanKu message: [% subject %]
+
+[% message %]
+
+[ Sent by contact.cgi on [% host %]. IP address [% ip %] ]
+
+=== 3. Default contact.txt ===
+Subject: [% site_name %] message: [% subject %]
+
+[% message %]
+
+[% IF complaint %]
+[ [% complaint %] - [% problem_url %] - [% admin_url %] ]
+[% END %]
+
+-- 
+Sent by contact form on [% host %].
+IP address [% ip %], user agent [% user_agent %]
+
+=== 4. Default contact.html ===
+[%
+
+subject_html = subject | html;
+name = form_name | html;
+email_summary = "&ldquo;" _ subject_html _ "&rdquo; &ndash; Message from " _ name _ " on " _ host;
+email_footer = "Sent via " _ host _ ", IP " _ ip;
+email_columns = 1;
+
+PROCESS '_email_settings.html';
+
+INCLUDE '_email_top.html';
+
+%]
+
+<th style="[% td_style %][% contact_meta_style %]">
+  <table [% table_reset %]>
+    <tr>
+      <th style="[% contact_th_style %]">From</th>
+      <td style="[% contact_td_style %]">[% name %] &lt;<a href="mailto:[% em | html %]">[% em | html %]</a>&gt;</td>
+    </tr>
+  </table>
+</th>
+</tr>
+
+<tr>
+<th style="[% td_style %][% only_column_style %]">
+  <h1 style="[% h1_style %]">[% subject | html %]</h1>
+  [% message | html | html_para | replace('<p>', '<p style="' _ p_style _ '">') %]
+  [%~ IF complaint %]
+  <p style="[% secondary_p_style %]">
+    [% complaint | html %]
+    - <a href="[% problem_url %]">Report</a>
+    - <a href="[% admin_url %]">Admin</a>
+  </p>
+  [%~ END %]
+  [%~ IF user_agent %]
+  <p style="[% secondary_p_style %]">
+    User Agent: [% user_agent | html %]
+  </p>
+  [%~ END %]
+</th>
+
+[% INCLUDE '_email_bottom.html' %]
+
+=== 5. App.pm send_email ===
+
+> perllib\FixMyStreet\App.pm:338:sub send_email {
+  perllib\FixMyStreet\App.pm:339:    my $c                  = shift;
+  perllib\FixMyStreet\App.pm:340:    my $template           = shift;
+  perllib\FixMyStreet\App.pm:341:    my $extra_stash_values = shift || {};
+  perllib\FixMyStreet\App.pm:342:
+  perllib\FixMyStreet\App.pm:343:    my $sender = $c->config->{DO_NOT_REPLY_EMAIL};
+  perllib\FixMyStreet\App.pm:344:    my $email = $c->construct_email($template, $extra_stash_values) or return;
+  perllib\FixMyStreet\App.pm:345:
+  perllib\FixMyStreet\App.pm:346:    my $result = 0;
+  perllib\FixMyStreet\App.pm:347:    try {
+  perllib\FixMyStreet\App.pm:348:        FixMyStreet::Email::Sender->send($email, { from => $sender });
+  perllib\FixMyStreet\App.pm:349:        $result = $email;
+  perllib\FixMyStreet\App.pm:350:    } catch {
+  perllib\FixMyStreet\App.pm:351:        my $error = $_ || 'unknown error';
+  perllib\FixMyStreet\App.pm:352:        $c->log->error("$error");
+  perllib\FixMyStreet\App.pm:353:    };
+  perllib\FixMyStreet\App.pm:354:    return $result;
+  perllib\FixMyStreet\App.pm:355:}
+  perllib\FixMyStreet\App.pm:356:
+  perllib\FixMyStreet\App.pm:357:sub construct_email {
+  perllib\FixMyStreet\App.pm:358:    my ($c, $template, $extra_stash_values) = @_;
+  perllib\FixMyStreet\App.pm:359:    $extra_stash_values //= {};
+  perllib\FixMyStreet\App.pm:360:
+  perllib\FixMyStreet\App.pm:361:    my $sender = $c->config->{DO_NOT_REPLY_EMAIL};
+  perllib\FixMyStreet\App.pm:362:    my $sender_name = $c->cobrand->contact_name;
+  perllib\FixMyStreet\App.pm:363:
+  perllib\FixMyStreet\App.pm:364:    # create the vars to pass to the email template
+  perllib\FixMyStreet\App.pm:365:    my @include_path = @{ $c->cobrand->path_to_email_templates($c->stash->{lang_code}) };
+  perllib\FixMyStreet\App.pm:366:    my $vars = {
+  perllib\FixMyStreet\App.pm:367:        from => [ $sender, _($sender_name) ],
+  perllib\FixMyStreet\App.pm:368:        %{ $c->stash },
+  perllib\FixMyStreet\App.pm:369:        %$extra_stash_values,
+  perllib\FixMyStreet\App.pm:370:        additional_template_paths => \@include_path,
+  perllib\FixMyStreet\App.pm:371:    };
+  perllib\FixMyStreet\App.pm:372:    $vars->{site_name} = Utils::trim_text($c->view('Email')->render($c, 'site-name.txt', $vars));
+  perllib\FixMyStreet\App.pm:373:    $vars->{signature} = $c->view('Email')->render($c, 'signature.txt', $vars);
+  perllib\FixMyStreet\App.pm:374:
+  perllib\FixMyStreet\App.pm:375:    return if FixMyStreet::Email::is_abuser($c->model('DB')->schema, $vars->{to});
+  perllib\FixMyStreet\App.pm:376:
+  perllib\FixMyStreet\App.pm:377:    my @inline_images;
+  perllib\FixMyStreet\App.pm:378:    $vars->{inline_image} = sub { FixMyStreet::Email::add_inline_image(\@inline_images, @_); },
+
+
+
+=== 6. Who references contact.txt or contact.html ===
+
+perllib\FixMyStreet\App\Controller\Contact.pm:296:    $c->stash->{success} = $c->send_email('contact.txt', $params);
+
+
+
+=== 7. Who calls send_email ===
+
+perllib\FixMyStreet\App.pm:322:    $success = $c->send_email( 'email_template.txt', $extra_stash_values );
+perllib\FixMyStreet\App\Controller\Alert.pm:302:    $c->send_email( 'alert-confirm.txt', { to => $user->email } );
+perllib\FixMyStreet\App\Controller\Auth.pm:199:    $c->send_email( $template, { to => $good_email } );
+perllib\FixMyStreet\App\Controller\Contact.pm:296:    $c->stash->{success} = $c->send_email('contact.txt', $params);
+perllib\FixMyStreet\App\Controller\Moderate.pm:197:        $c->send_email( 'problem-moderated.txt', {
+perllib\FixMyStreet\App\Controller\Admin\Users.pm:626:    $c->send_email( $template, { to => $args->{email} } );
+perllib\FixMyStreet\App\Controller\Report\New.pm:428:    $c->send_email( 'partial.txt', { to => $report->user->email, } );
+perllib\FixMyStreet\App\Controller\Report\New.pm:1224:    $c->send_email( $template, {
+perllib\FixMyStreet\App\Controller\Report\New.pm:1492:                $c->send_email( 'other-reported.txt', {
+perllib\FixMyStreet\App\Controller\Report\Update.pm:503:            $c->send_email( 'other-updated.txt', {
+perllib\FixMyStreet\App\Controller\Report\Update.pm:542:    $c->send_email( $template, {
+perllib\FixMyStreet\Cobrand\Zurich.pm:629:        #    1) _admin_send_email()  sends an email to the *user*, if their email is confirmed
+perllib\FixMyStreet\Cobrand\Zurich.pm:708:                _admin_send_email( $c, 'problem-rejected.txt', $problem );
+perllib\FixMyStreet\Cobrand\Zurich.pm:728:                    _admin_send_email( $c, $template, $problem );
+perllib\FixMyStreet\Cobrand\Zurich.pm:744:                _admin_send_email( $c, 'problem-closed.txt', $problem );
+perllib\FixMyStreet\Cobrand\Zurich.pm:1027:    $c->send_email( $template, {
+
+
+
+=== 8. Tests that mention email ===
+
+t\app\controller\contact.t:35:        email     => 'problem_report_test@example.com',
+t\app\controller\contact.t:46:        email     => 'problem_report_test@example.com',
+t\app\controller\contact.t:56:        email     => 'problem_report_test@example.com',
+t\app\controller\contact.t:67:        email     => 'problem_report_test@example.com',
+t\app\controller\contact.t:76:            email => 'commenter@example.com',
+t\app\controller\contact.t:82:        email     => 'problem_report_test@example.com',
+t\app\controller\contact.t:92:            email => 'commenter@example.com',
+t\app\controller\contact.t:98:        email     => 'problem_report_test@example.com',
+t\app\controller\contact.t:108:            email => 'commenter@example.com',
+t\app\controller\contact.t:115:        my $user = $mech->create_user_ok($test->{email}, name => $test->{name});
+t\app\controller\contact.t:138:            my $update_user = $mech->create_user_ok($update_info->{email},
+t\app\controller\contact.t:198:            'Please enter your email',
+t\app\controller\contact.t:205:            em      => 'invalidemail',
+t\app\controller\contact.t:213:            'Please enter a valid email address',
+t\app\controller\contact.t:305:    subtest 'check email sent correctly' => sub {
+t\app\controller\contact.t:309:        $mech->clear_emails_ok;
+t\app\controller\contact.t:318:        my $email = $mech->get_email;
+t\app\controller\contact.t:320:        is $email->header('Subject'), 'FixMyStreet message: ' .  $test->{fields}->{subject}, 'subject';
+t\app\controller\contact.t:321:        is $email->header('From'), "\"$test->{fields}->{name}\" <$test->{fields}->{em}>", 'from';
+t\app\controller\contact.t:322:        my $body = $mech->get_text_body_from_email($email);
+t\app\controller\contact.t:396:    subtest 'check email sent correctly with dest field set to us' => sub {
+t\app\controller\contact.t:400:            $mech->clear_emails_ok;
+t\app\controller\contact.t:404:            $mech->email_count_is(1);
+t\app\controller\contact_enquiry.t:24:    email => 'genenq@example.com',
+t\app\controller\contact_enquiry.t:30:    email => 'foi@example.com',
+t\app\controller\contact_enquiry.t:36:    email => 'other@example.com',
+t\app\controller\contact_enquiry.t:41:    email => 'potholes@example.com',
+t\app\controller\contact_enquiry.t:93:        is $problem->user->email, 'testuser@example.org', 'User created with correct email';
+t\app\controller\contact_enquiry.t:101:        $mech->log_in_ok( $user->email );
+t\app\controller\contact_enquiry.t:126:        is $problem->user->email, 'testuser@example.org', 'Report user has correct email';
+t\app\controller\contact_enquiry.t:161:        is $problem->user->email, 'testuser@example.org', 'Report user has correct email';
+
+
+
+=== 9. Does the new wrapper use /contact? ===
+
+wrapper\js\report.js:17:  $('abuse').href = classicUrl('/contact?id=' + id);
+wrapper\js\ui.js:248:    <div><h5 data-t="foot.help">Help</h5><a href="${classicUrl('/faq')}" data-t="foot.faq">Frequently asked questions</a><a href="${classicUrl('/privacy')}" data-t="foot.privacy">Privacy and cookies</a><a href="${classicUrl('/contact')}" data-t="foot.contact">Contact 
+us</a></div>
+
+
+
+=== 10. Recent commits on Contact.pm ===
+ff3b74769 [Hounslow] Add general enquiries functionality
+15b55b907 Add CSRF and time to contact form.
+5c736b92c allow cobrands to restrict /contact to abuse reports
+c255f8208 Move all test endpoints under /_dev.
+45e2366c1 Include user agent in contact form emails.
+fb15760d8 error on bad update ids passed to contact form
+55112ff7d [BANES] Add report rejection workflow
+405cf6771 Option to redirect to custom URL from Contact form
+8c58acc4b Spot email sending success, use on contact page.
+a752a967f Add update URL model method.
+
+=== 11. Files that change together with Contact.pm ===
+
+Count Name                                         
+----- ----                                         
+   50 perllib/FixMyStreet/App/Controller/Contact.pm
+
+
