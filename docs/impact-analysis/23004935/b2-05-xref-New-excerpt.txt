@@ -1,0 +1,84 @@
+# B::Xref (perl -MO=Xref) on perllib/FixMyStreet/App/Controller/Report/New.pm
+# Run inside the group's Docker container (FixMyStreet v2.6 image); excerpt of the New.pm section only
+# Key: i = declared, & = called/used as a sub, s = sub definition (line of its closing brace); ?? = method call whose target Xref cannot resolve
+
+## Subroutine definitions (line where each sub ends)
+      &check_for_errors  s1171
+      &oauth_callback   s439
+      &process_confirmation  s1307
+      &report_import    s431
+      &report_new       s119
+      &report_new_ajax  s168
+      &save_user_and_report  s1415
+
+  Subroutine FixMyStreet::App::Controller::Report::New::report_new
+    Package (lexical)
+      $c                i82, &88, &91, &92, &102, 85, 86, 88, 91, 92, 93, 98, 98, 98, 98, 102, 103, 104, 105, 106, 110, 112, 113, 114, 115, 116, 117, 118
+      $cmd              i90, 92
+      $id               i90, 91
+      $self             i82
+      ??                &85, &86, &93, &98, &98, &98, &98, &103, &104, &105, &106, &110, &112, &113, &114, &115, &116, &117, &118
+      @shortlist        i88, 89
+    Package ?
+      %??               88, 92
+      ??                &88, &91, &92
+
+  Subroutine FixMyStreet::App::Controller::Report::New::report_new_ajax
+    Package (lexical)
+      $c                i126, &138, &150, &150, &151, &151, &151, &158, &161, &164, 130, 130, 130, 135, 137, 138, 139, 143, 144, 145, 146, 147, 149, 150, 150, 151, 151, 151, 152, 156, 158, 160, 161, 167, 163, 164
+      $report           i158, &159, &161, 159, 161
+      $self             i126
+      ??                &130, &130, &135, &137, &139, &143, &144, &145, &146, &147, &149, &152, &156, &160, &167, &163
+    Package ?
+      ??                &130, &151
+
+  Subroutine FixMyStreet::App::Controller::Report::New::check_for_errors
+    Package (lexical)
+      $anon_details     i1164
+      $c                i1109, &1112, &1113, &1113, &1117, &1120, &1141, &1142, &1148, &1148, &1154, &1159, &1161, &1163, &1164, &1165, 1112, 1113, 1113, 1117, 1120, 1126, 1126, 1136, 1141, 1141, 1141, 1142, 1148, 1148, 1154, 1159, 1161, 1163, 1164, 1165
+      $photo_error      i1154, 1154
+      $report           i1120, i1165, &1121, &1166, &1166, &1167, &1167, 1121, 1121, 1166, 1166, 1167, 1167
+      $self             i1109
+      %field_errors     i1113, 1159, 1161
+      ??                &1126, &1126, &1136, &1141, &1141
+    Package ?
+      ??                &1117, &1121, &1163, &1164, &1166, &1166
+    Package Utils
+      &cleanup_text     &1121
+    Package main
+      &_                &1126
+
+  Subroutine FixMyStreet::App::Controller::Report::New::report_import
+    Package (lexical)
+      $body             i366, &367, 367
+      $c                i307, &310, &313, &337, &338, &353, &367, &404, &404, &418, &419, &424, &425, &426, &429, 310, 313, 316, 336, 337, 338, 353, 367, 380, 404, 404, 404, 414, 418, 419, 419, 421, 423, 424, 425, 426, 429
+      $error            i338, 338
+      $fileid           i337, &407, 360, 407, 407
+      $latitude         i324, 326, 326, 353, 354, 360, 404
+      $longitude        i325, 326, 326, 354, 360, 404
+      $report           i404, &412, &414, &421, 407, 412, 414, 418, 421
+      $report_user      i380, 404
+      $self             i307
+      $token            i414, &419, 419
+      %input            i316
+      ??                &313, &336, &380, &380, &404, &414, &423, &424, &429
+      @errors           i321, 338, 342, 343, 344, 346, 355, 360, 365, 366, 430
+    Package ?
+      ??                &310, &353, &404, &404, &414, &419, &421, &421
+    Package Utils
+      &convert_en_to_latlon  &326
+      &convert_latlon_to_en  &354
+    Package main
+      $@                355
+      $_                &316, 316, 316, 366
+    Package mySociety::EmailUtil
+      &is_valid_email   &430
+
+  Subroutine FixMyStreet::App::Controller::Report::New::oauth_callback
+    Package (lexical)
+      $auth_token       i435, &437, 437
+      $c                i434, &437, 435, 437, 438
+      $self             i434
+      $token_code       i434, 435
+      ??                &435, &438
+
